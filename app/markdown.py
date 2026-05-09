@@ -73,7 +73,8 @@ def render_markdown(markdown_text: str) -> str:
     def flush_quote() -> None:
         nonlocal quote_buffer
         if quote_buffer:
-            html_lines.append(f"<blockquote>{render_markdown('\n'.join(quote_buffer))}</blockquote>")
+            quoted_markdown = "\n".join(quote_buffer)
+            html_lines.append(f"<blockquote>{render_markdown(quoted_markdown)}</blockquote>")
             quote_buffer = []
 
     while index < len(lines):
